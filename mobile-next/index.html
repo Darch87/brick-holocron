@@ -278,7 +278,7 @@ dl.kv dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .af .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;font-weight:700;border-top:1px solid var(--line2);padding-top:12px}
 .af .tot b{font-family:var(--mono);font-size:24px}
 .af .seg{align-self:flex-start}
-.ahero{display:flex;gap:10px;align-items:center}.ahero .th{width:72px;flex:none}.ahero b{display:block;font-size:17px}
+.ahero{display:flex;gap:12px;align-items:center}.ahero .th{width:96px;height:72px;flex:none;background:#fff;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}.ahero .th img{max-width:100%;max-height:100%}.ahero b{display:block;font-size:17px}
 .topic{font:700 15px/1.3 var(--mono);word-break:break-all;background:var(--sub2);border:1px solid var(--line2);border-radius:var(--r-sm);padding:8px;margin:6px 0}
 .savebtn{margin-top:6px}
 #b-alerts svg{width:20px;height:20px}
@@ -1015,7 +1015,7 @@ function drawAdd(s,r,pv,hf){const el=$("#addc"),A=ADD,today=new Date().toLocaleD
   <div id="ad-sow"${st0?"":" hidden"}><label class="lab" for="ad-so">Store name</label><input id="ad-so" value="${val(st0)}" placeholder="Where you bought it"></div>
   <div><label class="lab" for="ad-q">Quality when bought</label><select id="ad-q"><option value="">Choose…</option>${QUAL.map(x=>`<option${(r.q||(A.ed?"":"New"))===x?" selected":""}>${x}</option>`).join("")}</select></div>
   <div class="two"><div><label class="lab" for="ad-p">Price before tax</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-p" value="${val(r.price)}"></span></div>
-  <div><label class="lab" for="ad-t">Tax</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-t" value="${val(pv.tax)}"></span></div></div>
+  <div><label class="lab" for="ad-t">${A.ed&&pv.tax!=null?"Tax and shipping":"Tax"}</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-t" value="${val(pv.tax)}"></span></div></div>
   <div class="two"><div><label class="lab" for="ad-sh">Shipping</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-sh"></span></div>
   <div><span class="lab">&nbsp;</span><button type="button" class="btn" id="ad-tx" style="width:100%;min-height:46px">Tax at ${TAXN}</button></div></div>
   <div class="tot"><span>Paid in total</span><b id="ad-tot">—</b></div>
