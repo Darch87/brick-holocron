@@ -202,7 +202,7 @@ a.row{color:var(--ink);text-decoration:none}
 .pill.want{background:none}
 /* panels (browse, detail, scan, sign-in) cover the list in portrait */
 .panel{position:absolute;inset:0;background:var(--panel);display:flex;flex-direction:column;z-index:5;min-width:0}
-.panel.over{position:fixed;z-index:8;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.panel.over{position:fixed;z-index:12;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #detail{margin:6px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--bevel);overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
 .phead{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--sub2)}
 .phead h2{font:var(--f-head);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -269,6 +269,16 @@ dl.kv dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .aset .ah{display:flex;gap:10px;align-items:center;margin-bottom:8px}.aset .ah .th{width:72px;height:54px;flex:none;background:#fff;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}.aset .ah .th img{max-width:100%;max-height:100%}
 .aset .ah b{display:block;font:var(--f-head)}.aset.off{opacity:.6}
 .arow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.af{display:flex;flex-direction:column;gap:14px}
+.af .lab{display:block;font-size:15px;color:var(--ink);font-weight:700;margin-bottom:5px}
+.af input,.af select,.af textarea{width:100%;min-width:0;min-height:46px;border:1px solid var(--line2);background:var(--sub2);border-radius:var(--r-sm);padding:8px 10px;font-size:17px;color:var(--ink)}
+.af textarea{min-height:84px;resize:vertical}
+.af .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af .mny{position:relative}.af .mny i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--ink2);font-size:17px}.af .mny input{padding-left:24px}
+.af .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;font-weight:700;border-top:1px solid var(--line2);padding-top:12px}
+.af .tot b{font-family:var(--mono);font-size:24px}
+.af .seg{align-self:flex-start}
+.ahero{display:flex;gap:10px;align-items:center}.ahero .th{width:72px;flex:none}.ahero b{display:block;font-size:17px}
 .topic{font:700 15px/1.3 var(--mono);word-break:break-all;background:var(--sub2);border:1px solid var(--line2);border-radius:var(--r-sm);padding:8px;margin:6px 0}
 .savebtn{margin-top:6px}
 #b-alerts svg{width:20px;height:20px}
@@ -430,6 +440,7 @@ table.src tr.ask td{background:var(--chipon)}
 <section class="panel" id="detail" hidden></section>
 <section class="panel over" id="sign" hidden></section>
 <section class="panel over" id="alerts" hidden></section>
+<section class="panel over" id="addc" hidden></section>
 <div id="gate" hidden></div>
 <script>
 const ERAS=[["hr","Old Republic & High Republic","before 232 BBY"],["pt","Fall of the Jedi","32–19 BBY"],["ie","Reign of the Empire","19–5 BBY"],["reb","Age of Rebellion","5 BBY–4 ABY"],["nr","New Republic","9–11 ABY"],["fo","Rise of the First Order","34–35 ABY"],["alt","Outside the timeline","alternate & mixed"]];
@@ -648,7 +659,7 @@ function placeDetail(){const d=$("#detail"),side=$("#side");if(isWide()){if(d.pa
 function openItem(key,tab){const[k,id]=[key[0],key.slice(2)];if(k==="s"&&!BYN[id])return;ASK="";PQ="";
   if(detail)stack.push(detail);detail={k,id,tab:tab||null};history.pushState({holo:stack.length+1},"");drawDetail();render()}
 function closeDetail(){detail=stack.pop()||null;if(detail)drawDetail();else{$("#detail").hidden=true;placeDetail()}render()}
-window.addEventListener("popstate",()=>{hidePanel("sign");hidePanel("alerts");if(detail)closeDetail();else{hidePanel("browse");hidePanel("scan");hidePanel("sign");hidePanel("find");hidePanel("alerts")}});
+window.addEventListener("popstate",()=>{hidePanel("sign");hidePanel("alerts");hidePanel("addc");if(detail)closeDetail();else{hidePanel("browse");hidePanel("scan");hidePanel("sign");hidePanel("find");hidePanel("alerts")}});
 function back(){history.back()}
 function drawDetail(){placeDetail();const d=$("#detail");d.hidden=false;if(detail.k==="s")drawSet(d);else if(detail.k==="e")drawListing(d);else drawFig(d);d.querySelector(".scroll").scrollTop=0}
 function tabsHTML(list,on){return`<div class="ptabs">${list.map(([v,l])=>`<button data-tab="${v}" class="${on===v?"on":""}">${l}</button>`).join("")}</div>`}
@@ -744,19 +755,20 @@ function drawSet(d){const s=BYN[detail.id],own=s.own,r=st(s.n),pv=priv[s.n]||{};
     b+=`<h3>Sticker sheet</h3><div id="stkbox">${stickerHTML(s)}</div><h3>Instructions</h3>${linksHTML([["LEGO instructions","https://www.lego.com/en-us/service/building-instructions/"+enc(num(s)),"PDFs from LEGO"],["Brickset","https://brickset.com/sets/"+enc(s.n),"photos and details"]])}`}
   if(t==="parts")b+=partsHTML(s);
   if(t==="rec"){const figs=s.figs||[],fx=new Set(r.fx||[]);const has=Object.keys(r).length>0;
-    b+=`<div class="rec">${r.now||s.cond?`<span>Condition</span><span>${esc(r.now||s.cond)}</span>`:""}${s.qty>1?`<span>Copies</span><span>${s.qty}</span>`:""}${has?`<span>Set</span>${yesno(r.cset)}<span>Box</span>${yesno(r.cbox)}<span>Instructions</span>${yesno(r.cinst)}<span>Minifigs</span>${figs.length?yesno(r.cfigs):`<span class="dim">None in this set</span>`}`:""}<span>Stickers</span><span>${s.stk===1?"Set has stickers":s.stk===0?"No stickers in this set":`<span class="dim">Unknown</span>`}</span>${r.qn?`<span>Quality now</span><span>${esc(r.qn)}</span>`:""}${(r.miss||[]).length?`<span>Missing pieces</span><span class="bad">${r.miss.reduce((a,m)=>a+(+m.q||1),0)}</span>`:""}</div>${has?"":`<p class="note">No record yet for this set's box, instructions or minifigs. You add those on the full Brick Holocron.</p>`}`;
+    b+=`<div class="rec">${r.now||s.cond?`<span>Condition</span><span>${esc(r.now||s.cond)}</span>`:""}${s.qty>1?`<span>Copies</span><span>${s.qty}</span>`:""}${has?`<span>Set</span>${yesno(r.cset)}<span>Box</span>${yesno(r.cbox)}<span>Instructions</span>${yesno(r.cinst)}<span>Minifigs</span>${figs.length?yesno(r.cfigs):`<span class="dim">None in this set</span>`}`:""}<span>Stickers</span><span>${s.stk===1?"Set has stickers":s.stk===0?"No stickers in this set":`<span class="dim">Unknown</span>`}</span>${r.qn?`<span>Quality now</span><span>${esc(r.qn)}</span>`:""}${(r.miss||[]).length?`<span>Missing pieces</span><span class="bad">${r.miss.reduce((a,m)=>a+(+m.q||1),0)}</span>`:""}</div>${has?"":`<p class="note">No record yet for this set's box, instructions or minifigs.</p>`}${role==="admin"?`<div class="arow"><button class="btn pri b-edrec">✎ Edit purchase details</button></div>`:""}`;
     if(role==="admin"&&(r.paid!=null||r.bought||r.store||r.q||pv.tax!=null)){const mine=oc==="u"?uv:nv;b+=`<h3>Purchase</h3><div class="rec"><span>Paid</span><span>${money(r.paid!=null?+r.paid:null)}</span><span>Bought</span><span>${esc(niceDate(r.bought))}</span><span>Store</span><span>${esc(r.store||"—")}</span><span>Quality when bought</span><span>${esc(r.q||"—")}</span>${pv.tax!=null?`<span>Tax and shipping</span><span>${money(+pv.tax)}</span>`:""}${r.paid!=null&&mine!=null?`<span>Worth now vs paid</span><span class="${mine>=+r.paid?"ok":"bad"}">${mine>=+r.paid?"+":""}${money(mine-r.paid)}</span>`:""}</div>${r.notes?`<h3>Notes</h3><p>${esc(r.notes)}</p>`:""}`}
     else if(!role)b+=`<p class="note">Sign in (the person button) to see what you paid.</p>`;
     if(figs.length)b+=`<h3>Minifigs in your copy</h3><div class="figs">${figs.map(f=>{const have=fx.size?fx.has(f[0]):!!(FIGS[f[0]]&&FIGS[f[0]].qo);return`<button class="fig${have?" own":" no"}" data-o="f:${esc(f[0])}">${img(FIGIMG(f[0]))}<b>${esc(f[1])}</b><span class="dg">${esc(f[0])}</span><br>${have?`<span class="ok">${fx.size?"Have it":"You own one"}</span>`:`<span class="dim">${fx.size?"Missing":"Not owned"}</span>`}</button>`}).join("")}</div>`}
   const rk=kindOf("sets",s),badge=rk==="h"?`<span class="pill own">Have${s.qty>1?" ×"+s.qty:""}</span>`:rk==="w"?`<span class="pill rk">Want ${RANKN[(s.pri||4)-1]}</span>`:`<span class="pill want">Other</span>`;
   d.innerHTML=`<div class="phead"><button class="btn back">‹ Back</button><h2>${esc(s.name)}</h2></div><div class="scroll"><div class="pbody">
-    <div class="hero"><div class="ph">${img(SETIMG(s.n),s.name)}<span class="dg tg">${esc(num(s))}</span></div><div class="meta"><b>${esc(s.name)}</b>${s.y} · ${s.pcs?s.pcs+" pieces":""}<br>${(s.figs||[]).length} minifig${(s.figs||[]).length===1?"":"s"}${s.stk===1?" · stickers":""}<br>${badge}<br><button class="btn savebtn${ALERTS&&ALERTS.sets.some(a=>a.n===s.n)?" pri":""}" id="b-save">${ALERTS&&ALERTS.sets.some(a=>a.n===s.n)?"★ Alerts on":"☆ Save for alerts"}</button></div></div></div>
+    <div class="hero"><div class="ph">${img(SETIMG(s.n),s.name)}<span class="dg tg">${esc(num(s))}</span></div><div class="meta"><b>${esc(s.name)}</b>${s.y} · ${s.pcs?s.pcs+" pieces":""}<br>${(s.figs||[]).length} minifig${(s.figs||[]).length===1?"":"s"}${s.stk===1?" · stickers":""}<br>${badge}<br><button class="btn savebtn${ALERTS&&ALERTS.sets.some(a=>a.n===s.n)?" pri":""}" id="b-save">${ALERTS&&ALERTS.sets.some(a=>a.n===s.n)?"★ Alerts on":"☆ Save for alerts"}</button><br><button class="btn addbtn" id="b-add">${own?"✎ Edit my record":"＋ Add to my collection"}</button></div></div></div>
     ${tabsHTML(tabs,t)}<div class="pbody tb">${b}</div></div>`;
   frame(d);wireTabs(d);
   const fl=d.querySelector("#flip");if(fl)fl.onclick=()=>{detail.tbl=!detail.tbl;drawDetail()};
   wireDeal(d,nv,uv,()=>srcTable(setRows(s)));
   if(t==="sale")wireSale(d,"set",s.n,s.name);
   const sv=d.querySelector("#b-save");if(sv)sv.onclick=()=>saveAlert(s);
+  const ab=d.querySelector("#b-add");if(ab)ab.onclick=()=>openAdd(s);d.querySelectorAll(".b-edrec").forEach(x=>x.onclick=()=>openAdd(s));
   if(t==="parts")wireParts(d,s);
   if((t==="parts"||t==="pho")&&!PX)loadParts().then(()=>{if(detail&&detail.id===s.n&&(detail.tab==="parts"||detail.tab==="pho")){const sc=$("#detail .scroll").scrollTop;drawDetail();$("#detail .scroll").scrollTop=sc}}).catch(()=>{const w=$("#pxwait");if(w)w.textContent="The parts list didn't load. Check your connection and open the tab again."})}
 // ---------- minifig page
@@ -854,7 +866,7 @@ async function livePrices(){if(!D.script)return;try{const pr=await api({action:"
 async function signIn(p,quiet){PASS=p;let r;
   try{r=await api({action:"load"})}catch(e){PASS="";role="";const m="Couldn't reach your sheet. Check your connection, or open without signing in.";if(!quiet){const x=$("#si-msg");if(x)x.textContent=m}return{ok:false,net:true,msg:m}}
   if(!r||!r.ok){PASS="";role="";store.set("pass",null);const m=r&&r.error&&r.error!=="no"?r.error:"That passcode didn't work.";if(!quiet){const x=$("#si-msg");if(x)x.textContent=m}return{ok:false,msg:m}}
-  role=r.role;status=Object.assign({},D.base,fixSheet(r.status));priv=fixSheet(r.priv);store.set("pass",p);$("#gate").hidden=true;
+  role=r.role;status=Object.assign({},D.base,fixSheet(r.status));priv=fixSheet(r.priv);applyOwn();store.set("pass",p);$("#gate").hidden=true;
   if(!quiet)toast(role==="admin"?"Signed in. Your prices show now.":"Signed in as a guest.");render();if(detail)drawDetail();drawSign();
   if(role==="admin")api({action:"pricesets",sets:SETS.filter(s=>s.own||s.want).map(s=>({n:s.n,want:s.own?0:(s.pri||4)}))}).catch(()=>{});
   livePrices();if(role==="admin")loadAlerts().then(()=>{if(detail&&detail.k==="s")drawDetail()});return{ok:true}}
@@ -870,7 +882,7 @@ function drawSign(){const el=$("#sign");if(el.hidden)return;
   frame(el);buildLights(el);
   el.querySelector("#si-close").onclick=()=>hidePanel("sign");
   const go=el.querySelector("#si-go");if(go){go.onclick=()=>signIn(el.querySelector("#si-p").value.trim());el.querySelector("#si-p").onkeydown=e=>{if(e.key==="Enter")go.click()}}
-  const out=el.querySelector("#si-out");if(out)out.onclick=()=>{role="";PASS="";priv={};status=Object.assign({},D.base);store.set("pass",null);render();if(detail)drawDetail();drawSign()}}
+  const out=el.querySelector("#si-out");if(out)out.onclick=()=>{role="";PASS="";priv={};status=Object.assign({},D.base);applyOwn();store.set("pass",null);render();if(detail)drawDetail();drawSign()}}
 $("#b-sign").onclick=()=>{const el=$("#sign");if(!el.hidden)return hidePanel("sign");hidePanel("browse");hidePanel("scan");hidePanel("find");hidePanel("alerts");el.hidden=false;drawSign()};
 // ---------- round 2: live US listings (eBay, BrickLink), the in-app listing page, the fair-price scale, deal alerts
 const PREFUS="&LH_PrefLoc=1";
@@ -977,6 +989,59 @@ $("#b-alerts").onclick=()=>{if(!$("#alerts").hidden)return hidePanel("alerts");o
 // a notification opens the listing here: #e=<eBay id>&s=<set number>
 function openFromHash(){const m=/[#&]e=([^&]+)/.exec(location.hash);if(!m)return;const H=location.hash,id=decodeURIComponent(m[1]),sm=/[#&]s=([^&]+)/.exec(location.hash),sn=sm?decodeURIComponent(sm[1]):"";
   history.replaceState(null,"",location.pathname+location.search);if(sn&&BYN[sn]){openItem("s:"+sn,"sale")}const gm=/[#&]g=([^&]+)/.exec(H);LCTX[id]=LCTX[id]||{kind:"set",n:sn,grp:gm?decodeURIComponent(gm[1]):"complete"};openItem("e:"+id)}
+// ---------- add to my collection (round 2, DW Dec 9): one form, saved to the sheet's Status tab with the same "save" the full Holocron uses. Admin only.
+const STORES=["Marketplace","eBay","BrickLink","BrickOwl","Target","LEGO Store","BAM","Gift","Not noted","Other"];
+const QUAL=["New","Like new","Good","Fair","Open box","No box","Unknown"];
+const BASEOWN={};SETS.forEach(s=>BASEOWN[s.n]=[s.own,s.want,s.pri]);
+function applyOwn(){SETS.forEach(s=>{const b=BASEOWN[s.n],o=st(s.n);s.own=b[0];s.want=b[1];s.pri=b[2];
+  if(o.own==="1"){s.own=true;s.want=false}else if(o.own==="0"){s.own=false;s.want=false}else if(o.own==="w"){s.own=false;s.want=true;s.pri=+o.pri||s.pri||4}})}
+const hasIt=v=>v==="complete"||v==="partial"||v==="have"||v==="full";
+const m2=v=>{const x=parseFloat(v);return isNaN(x)?null:Math.round(x*100)/100};
+let ADD=null;
+function openAdd(s){if(role!=="admin"){toast("Sign in with the admin passcode to add to your collection.");const el=$("#sign");el.hidden=false;drawSign();return}
+  const r=st(s.n),pv=priv[s.n]||{},ed=!!s.own,hf=(s.figs||[]).length>0;
+  const fresh=!ed||!Object.keys(r).some(k=>["cset","cbox","cinst","cfigs"].includes(k));
+  ADD={n:s.n,ed,now:r.now||(ed?(s.cond||""):"New"),parts:{cset:fresh?true:hasIt(r.cset),cbox:fresh?true:hasIt(r.cbox),cinst:fresh?true:hasIt(r.cinst),cfigs:hf&&(fresh?true:hasIt(r.cfigs))}};
+  ["browse","scan","sign","find","alerts"].forEach(hidePanel);const el=$("#addc");el.hidden=false;drawAdd(s,r,pv,hf)}
+function drawAdd(s,r,pv,hf){const el=$("#addc"),A=ADD,today=new Date().toLocaleDateString("en-CA");
+  const val=x=>x==null?"":esc(String(x));const st0=r.store&&!STORES.includes(r.store)?r.store:"";
+  const PT=[["cset","The set"],["cbox","The box"],["cinst","Instructions"]].concat(hf?[["cfigs","All the minifigs"]]:[]);
+  el.innerHTML=`<div class="phead"><button class="btn" id="ad-x">Cancel</button><h2>${A.ed?"Edit my record":"Add to my collection"}</h2></div><div class="scroll"><div class="pbody tb"><form class="af" id="ad-f" autocomplete="off">
+  <div class="ahero"><span class="th">${img(SETIMG(s.n),s.name)}</span><span><b>${esc(s.name)}</b><span class="dg">${esc(num(s))}</span> · ${s.y}</span></div>
+  <div><span class="lab">Condition</span><div class="seg" id="ad-now"><button type="button" data-v="New" class="${A.now==="New"?"on":""}">NIB</button><button type="button" data-v="Used" class="${A.now==="Used"?"on":""}">Used</button></div></div>
+  <div><span class="lab">It came with</span><div class="togs" id="ad-parts">${PT.map(([k,l])=>`<button type="button" class="tog${A.parts[k]?" on":""}" data-k="${k}"><span class="bx">${A.parts[k]?"✓":""}</span><span>${l}</span></button>`).join("")}</div></div>
+  <div class="two"><div><label class="lab" for="ad-d">Date bought</label><input type="date" id="ad-d" value="${val(/^\d{4}-\d{2}-\d{2}$/.test(r.bought||"")?r.bought:(A.ed?"":today))}"></div>
+  <div><label class="lab" for="ad-s">Bought from</label><select id="ad-s"><option value="">Choose…</option>${STORES.map(x=>`<option${(r.store===x||(x==="Other"&&st0))?" selected":""}>${x}</option>`).join("")}</select></div></div>
+  <div id="ad-sow"${st0?"":" hidden"}><label class="lab" for="ad-so">Store name</label><input id="ad-so" value="${val(st0)}" placeholder="Where you bought it"></div>
+  <div><label class="lab" for="ad-q">Quality when bought</label><select id="ad-q"><option value="">Choose…</option>${QUAL.map(x=>`<option${(r.q||(A.ed?"":"New"))===x?" selected":""}>${x}</option>`).join("")}</select></div>
+  <div class="two"><div><label class="lab" for="ad-p">Price before tax</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-p" value="${val(r.price)}"></span></div>
+  <div><label class="lab" for="ad-t">Tax</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-t" value="${val(pv.tax)}"></span></div></div>
+  <div class="two"><div><label class="lab" for="ad-sh">Shipping</label><span class="mny"><i>$</i><input type="number" inputmode="decimal" step="0.01" min="0" id="ad-sh"></span></div>
+  <div><span class="lab">&nbsp;</span><button type="button" class="btn" id="ad-tx" style="width:100%;min-height:46px">Tax at ${TAXN}</button></div></div>
+  <div class="tot"><span>Paid in total</span><b id="ad-tot">—</b></div>
+  <p class="note" style="margin:0">Tax and shipping save as one figure, the way the full Brick Holocron keeps them.</p>
+  <div><label class="lab" for="ad-n">Notes</label><textarea id="ad-n" placeholder="Stickers, damage, anything else">${val(r.notes)}</textarea></div>
+  <div class="arow"><button type="submit" class="btn pri" id="ad-go" style="flex:1;min-height:48px">${A.ed?"Save changes":"Add to my collection"}</button></div><p class="note" id="ad-msg" style="margin:0"></p>
+  </form></div></div>`;
+  const q=x=>el.querySelector(x),P=q("#ad-p"),T=q("#ad-t"),SH=q("#ad-sh"),TOT=q("#ad-tot");
+  const sum=()=>{const p=m2(P.value),tx=m2(T.value),sh=m2(SH.value);if(p==null&&tx==null&&sh==null){TOT.textContent="—";return null}const v=Math.round(((p||0)+(tx||0)+(sh||0))*100)/100;TOT.textContent=money(v);return v};
+  [P,T,SH].forEach(x=>x.addEventListener("input",sum));sum();
+  q("#ad-tx").onclick=()=>{const p=m2(P.value);if(p==null){q("#ad-msg").textContent="Type the price before tax first.";P.focus();return}T.value=(Math.round(p*TAX*100)/100).toFixed(2);q("#ad-msg").textContent="";sum()};
+  q("#ad-x").onclick=()=>hidePanel("addc");
+  q("#ad-s").onchange=()=>{q("#ad-sow").hidden=q("#ad-s").value!=="Other"};
+  q("#ad-now").querySelectorAll("button").forEach(b=>b.onclick=()=>{A.now=A.now===b.dataset.v?"":b.dataset.v;q("#ad-now").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===A.now));if(A.now==="New"&&!q("#ad-q").value)q("#ad-q").value="New"});
+  q("#ad-parts").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;A.parts[k]=!A.parts[k];b.classList.toggle("on",A.parts[k]);b.querySelector(".bx").textContent=A.parts[k]?"✓":""});
+  q("#ad-f").onsubmit=async e=>{e.preventDefault();const go=q("#ad-go"),msg=q("#ad-msg");
+    const p=m2(P.value),tx=m2(T.value),sh=m2(SH.value),tot=sum(),ts=(tx!=null||sh!=null)?Math.round(((tx||0)+(sh||0))*100)/100:null;
+    let store=q("#ad-s").value;if(store==="Other")store=q("#ad-so").value.trim().slice(0,40)||"Other";
+    const patch={own:"1",now:A.now,cset:A.parts.cset?"complete":"missing",cbox:A.parts.cbox?"complete":"missing",cinst:A.parts.cinst?"complete":"missing",bought:q("#ad-d").value,store,q:q("#ad-q").value,price:p==null?"":String(p),tax:ts==null?"":String(ts),paid:tot==null?"":String(tot),notes:q("#ad-n").value.trim().slice(0,2000)};
+    if(hf)patch.cfigs=A.parts.cfigs?"complete":"missing";
+    go.disabled=true;go.textContent="Saving…";msg.textContent="";
+    try{const r=await api({action:"save",n:s.n,name:s.name,patch});if(!r||!r.ok)throw new Error(r&&r.error||"");
+      const pub=Object.assign({},patch);delete pub.tax;const fx=fixSheet({[s.n]:pub})[s.n]||pub;status[s.n]=Object.assign({},status[s.n],fx);["bought","store","q","notes","paid","price"].forEach(k=>{if(patch[k]==="")delete status[s.n][k]});
+      priv[s.n]=Object.assign({},priv[s.n]);if(ts==null)delete priv[s.n].tax;else priv[s.n].tax=ts;
+      applyOwn();hidePanel("addc");if(detail&&detail.k==="s"&&detail.id===s.n){detail.tab="rec";drawDetail()}render();toast(A.ed?"Record saved.":"Added to your collection.")}
+    catch(err){go.disabled=false;go.textContent=A.ed?"Save changes":"Add to my collection";msg.textContent=err&&err.message&&/passcode|Guests/i.test(err.message)?err.message:"That didn't save. Check your connection and try again."}}}
 // TEST BUILD ONLY: fake sheet answers so the new screens can be checked before the sheet update is installed
 role="admin";PASS="test";const _SI="https://img.bricklink.com/ItemImage/SN/0/";
 const _it=(id,t,p,sh,loc)=>({id:"v1|"+id+"|0",t,p,s:sh,img:_SI+"75192-1.png",url:"https://www.ebay.com/",cond:"Used",loc});
@@ -988,6 +1053,7 @@ api=async o=>{await new Promise(r=>setTimeout(r,300));
  if(o.action==="alerts")return _AL;
  if(o.action==="alertset"){_AL.sets=_AL.sets.filter(a=>a.n!==o.n);if(o.cfg)_AL.sets.push({n:o.n,name:o.name,cfg:Object.assign({ecb:1,enb:1,enib:0,ebox:0,bln:0,blu:1,off:0},o.cfg),checked:""});return _AL}
  if(o.action==="alertopts"){Object.assign(_AL,o.opts.pct!=null?{pct:o.opts.pct}:{},o.opts.pause!=null?{pause:o.opts.pause}:{});return _AL}
+ if(o.action==="save")return{ok:true};
  return{ok:false}};
 // ---------- start
 matchMedia("(orientation:landscape) and (min-width:600px)").addEventListener("change",()=>{placeDetail();if(detail)drawDetail()});
