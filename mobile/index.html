@@ -858,10 +858,11 @@ function niceDate(d){if(!d)return"—";const s=String(d),m=/^(\d{4})-(\d{2})-(\d
 // live BrickLink prices that DW's sheet keeps up to date; the export's figures stay where the sheet has none yet
 const srcNote=x=>x&&x.liveAt?"BrickLink 6-month sold averages, kept current by your sheet (read "+esc(niceDate(x.liveAt))+").":"BrickLink 6-month sold averages, from your Brickset export ("+esc(D.made)+").";
 let LIVE=null;
+const okP=v=>v!=null&&v!==""&&+v>0;
 async function livePrices(){if(!D.script)return;try{const pr=await api({action:"prices"});if(!pr||!pr.ok||!pr.sets)return;LIVE=pr;let k=0;
-  Object.entries(pr.sets||{}).forEach(([n,o])=>{const s=BYN[sheetKey(n)];if(!s||!o)return;if(o.new!=null){s.bln=+o.new;k++}if(o.used!=null){s.blu=+o.used;k++}if(o.at)s.liveAt=o.at});
-  Object.entries(pr.figs||{}).forEach(([n,o])=>{const f=FIGS[n];if(!o)return;if(f){if(o.new!=null){f.pn=+o.new;k++}if(o.used!=null){f.pu=+o.used;k++}if(o.at)f.liveAt=o.at}
-    (FIGSETS[n]||[]).forEach(sn=>(BYN[sn].figs||[]).forEach(a=>{if(a[0]===n){if(o.new!=null)a[2]=+o.new;if(o.used!=null)a[3]=+o.used}}))});
+  Object.entries(pr.sets||{}).forEach(([n,o])=>{const s=BYN[sheetKey(n)];if(!s||!o)return;if(okP(o.new)){s.bln=+o.new;k++}if(okP(o.used)){s.blu=+o.used;k++}if(o.at)s.liveAt=o.at});
+  Object.entries(pr.figs||{}).forEach(([n,o])=>{const f=FIGS[n];if(!o)return;if(f){if(okP(o.new)){f.pn=+o.new;k++}if(okP(o.used)){f.pu=+o.used;k++}if(o.at)f.liveAt=o.at}
+    (FIGSETS[n]||[]).forEach(sn=>(BYN[sn].figs||[]).forEach(a=>{if(a[0]===n){if(okP(o.new))a[2]=+o.new;if(okP(o.used))a[3]=+o.used}}))});
   if(k){render();if(detail)drawDetail()}}catch(e){}}
 async function signIn(p,quiet){PASS=p;let r;
   try{r=await api({action:"load"})}catch(e){PASS="";role="";const m="Couldn't reach your sheet. Check your connection, or open without signing in.";if(!quiet){const x=$("#si-msg");if(x)x.textContent=m}return{ok:false,net:true,msg:m}}
