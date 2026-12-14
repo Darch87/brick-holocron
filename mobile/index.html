@@ -1201,7 +1201,7 @@ function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALE
   if(role!=="admin")h+=`<p>Alerts are yours alone, so they need the admin passcode.</p><button class="btn pri" id="al-sign">Sign in</button>`;
   else if(!A)h+=`<p class="note">Loading your alerts…</p>`;
   else if(A.err)h+=`<p>${esc(/action/i.test(A.err)?"Alerts turn on once the sheet update is installed.":A.err)}</p>`;
-  else{h+=`<h3>How alerts reach you</h3>${A.topic?`<p style="margin:0">In the ntfy app, subscribe to this topic:</p><div class="topic">${esc(A.topic)}</div><div class="arow"><button class="btn" id="al-copy">Copy topic</button><button class="btn" id="al-test">Send a test</button></div><p class="note">Keep the topic to yourself: anyone who has it can see your alerts.</p>`:`<p>Alerts aren't set up in the sheet yet.</p>`}
+  else{h+=`<h3>How alerts reach you</h3>${A.topic?`<p style="margin:0">In the ntfy app, subscribe to this topic:</p><div class="topic">${esc(A.topic)}</div><div class="arow"><button class="btn" id="al-copy">Copy topic</button><button class="btn" id="al-test">Send a test</button></div><p class="note" id="al-res" aria-live="polite"></p><p class="note">Keep the topic to yourself: anyone who has it can see your alerts.</p>`:`<p>Alerts aren't set up in the sheet yet.</p>`}
     <p class="note">${A.running?"Your sheet checks every 15 minutes, so an alert comes within about 15 minutes of a listing going up.":"The 15-minute check isn't running yet."}</p>
     <div class="togs" style="margin-top:8px"><button class="tog${A.pause?"":" on"}" id="al-pause"><span class="bx">${A.pause?"":"✓"}</span><span>All alerts on<small>${A.pause?"Paused: nothing is sent":"Untick to pause every alert"}</small></span></button></div>
     <h3>Very good price</h3><p style="margin:0 0 6px">At least <b>${A.pct}%</b> under the typical price that set sold for on BrickLink (US sellers, last 6 months, same condition), counting shipping.</p><span class="qstep"><button class="btn" id="al-pm" aria-label="Lower">−</button><b>${A.pct}%</b><button class="btn" id="al-pp" aria-label="Higher">+</button></span>
@@ -1218,7 +1218,10 @@ function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALE
   if(!A||A.err||role!=="admin")return;
   const call=async(o,msg)=>{try{const r=await api(o);if(r&&r.ok){ALERTS=r;drawAlerts();if(msg)toast(msg)}else toast((r&&r.error)||"Didn't save.")}catch(e){toast("Didn't save. Check your connection.")}};
   const cp=el.querySelector("#al-copy");if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(A.topic).then(()=>toast("Topic copied."),()=>{})};
-  const ts=el.querySelector("#al-test");if(ts)ts.onclick=()=>call({action:"alertopts",opts:{test:1}},"Test sent. It should show on your phone.");
+  const ts=el.querySelector("#al-test");if(ts)ts.onclick=async()=>{const t=(ALERTS&&ALERTS.topic)||"";if(!t){toast("No topic yet.");return}ts.disabled=true;const st=el.querySelector("#al-res");
+    try{const r=await fetch("https://ntfy.sh/"+encodeURIComponent(t)+"?title="+encodeURIComponent("Test from Brick Holocron")+"&tags=bell",{method:"POST",body:"Alerts reach this phone."});
+      st.innerHTML=r.ok?`<b>ntfy took the test.</b> If nothing shows on your phone within a minute, the ntfy app isn't subscribed to this exact topic on ntfy.sh. <a href="https://ntfy.sh/${encodeURIComponent(t)}" target="_blank" rel="noopener">Open the topic in a browser ›</a> to see the test there.`:`<b>ntfy turned the test away</b> (code ${r.status}). Tell Claude this code.`}
+    catch(e){st.innerHTML="<b>Couldn't reach ntfy.sh</b> from this phone. Check the signal and try again."}ts.disabled=false};
   el.querySelector("#al-pause").onclick=()=>call({action:"alertopts",opts:{pause:!A.pause}});
   el.querySelector("#al-pm").onclick=()=>call({action:"alertopts",opts:{pct:A.pct-5}});
   el.querySelector("#al-pp").onclick=()=>call({action:"alertopts",opts:{pct:A.pct+5}});
