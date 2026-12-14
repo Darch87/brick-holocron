@@ -408,10 +408,10 @@ table.src tr.ask td{background:var(--chipon)}
 /* ---- round 3: main column + thin console rail on the right */
 #app{flex-direction:row}
 .maincol{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
-.rail{flex:none;width:62px;margin:6px 6px 6px 0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 5px;background:linear-gradient(90deg,#161b22,#0d1116);border:3px solid #2a323d;border-radius:12px;box-shadow:inset 0 0 0 1px #000,inset 0 2px 0 rgba(255,255,255,.08),0 0 0 1px #000}
-.rbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border:2px solid #3a4452;border-radius:9px;background:linear-gradient(#2c333c,#1a1f25);color:var(--keyblue2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #000}
-.rbtn svg{width:26px;height:26px}
-.rbtn span{font:700 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--yellow)}
+.rail{flex:none;width:80px;margin:6px 6px 6px 0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 5px;background:linear-gradient(90deg,#161b22,#0d1116);border:3px solid #2a323d;border-radius:12px;box-shadow:inset 0 0 0 1px #000,inset 0 2px 0 rgba(255,255,255,.08),0 0 0 1px #000}
+.rbtn{position:relative;flex:1 1 0;max-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 2px;border:2px solid #3a4452;border-radius:9px;background:linear-gradient(#2c333c,#1a1f25);color:var(--keyblue2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #000}
+.rbtn svg{width:30px;height:30px}
+.rbtn span{font:700 12px/1.1 var(--mono);text-align:center;letter-spacing:.04em;text-transform:uppercase;color:var(--yellow)}
 .rbtn.on{background:linear-gradient(var(--keyblue2),var(--keyblue));border-color:#bfe0ff;color:#fff;box-shadow:0 0 14px rgba(74,163,255,.6),inset 0 1px 0 rgba(255,255,255,.4)}
 .rbtn.on span{color:#ffe98a}
 .rbtn .n{position:absolute;top:-6px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font:700 12px/20px var(--mono);font-style:normal;box-shadow:0 0 8px rgba(255,52,38,.8)}
@@ -421,7 +421,8 @@ table.src tr.ask td{background:var(--chipon)}
 .rlite i:nth-child(2){background:#f2c230;box-shadow:0 0 6px #f2c230;animation-delay:.8s}.rlite i:nth-child(3){background:#5cff8a;box-shadow:0 0 6px #5cff8a;animation-delay:1.6s}
 .rlite.v{flex-direction:column;align-items:center}
 @keyframes rl{0%,60%,100%{opacity:1}70%,90%{opacity:.25}}
-.rsp{flex:1}
+.rsp{flex:0 0 0}
+.top{margin-top:6px}
 /* Want: 1 2 3, each number its own key */
 .wgrp{display:inline-flex;flex-direction:row;align-items:center;gap:3px;border:1px solid var(--line2);border-radius:var(--r-sm);padding:2px 3px 2px 8px;background:var(--sub2)}
 .wgrp .wl{font:600 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow);margin-right:3px}
@@ -509,7 +510,7 @@ table.src tr.ask td{background:var(--chipon)}
     <div class="r0"><div class="brand">Brick Holocron</div></div>
     <div class="r1">
       <div class="seg pages" role="tablist"><button id="pg-sets" class="on" role="tab">Sets</button><button id="pg-figs" role="tab">Minifigs</button></div>
-      <button class="ibtn" id="b-alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="ibtn" id="b-sign" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
+      <button class="ibtn" id="b-sign" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
     </div>
     <div class="r2">
       <div class="search"><input id="q" type="search" placeholder="Search name or number" autocomplete="off" enterkeyhint="search"><button class="x" id="qx" aria-label="Clear search" hidden>×</button></div>
@@ -540,6 +541,7 @@ table.src tr.ask td{background:var(--chipon)}
   <button class="rbtn" id="b-find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg><span>Find me</span><em class="n" id="find-n"></em></button>
   <button class="rbtn" id="b-offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M8.5 9h7M8.5 13h5"/></svg><span>Offer</span><em class="n" id="offer-n"></em></button>
   <button class="rbtn" id="b-gal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="17.5" cy="9" r="1.1" fill="currentColor"/></svg><span>Galaxy</span></button>
+  <button class="rbtn" id="b-alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span></button>
   <span class="rsp"></span><span class="rlite v"><i></i><i></i></span>
 </nav>
 </div>
@@ -548,7 +550,7 @@ table.src tr.ask td{background:var(--chipon)}
 <section class="panel over" id="alerts" hidden></section>
 <section class="panel over" id="addc" hidden></section>
 <div id="gate" hidden></div>
-<script>window.onerror=function(m,s,l,c,e){var d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#300;color:#ff8;font:12px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";d.textContent="ERR "+m+" @"+l+":"+c+"\n"+(e&&e.stack||"");document.body.appendChild(d)};
+<script>window.onerror=function(m,s,l,c,e){var d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#300;color:#ff8;font:12px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";d.textContent="ERR "+m+" @"+l+":"+c;document.body.appendChild(d)};
 const ERAS=[["hr","Old Republic & High Republic","before 232 BBY"],["pt","Fall of the Jedi","32–19 BBY"],["ie","Reign of the Empire","19–5 BBY"],["reb","Age of Rebellion","5 BBY–4 ABY"],["nr","New Republic","9–11 ABY"],["fo","Rise of the First Order","34–35 ABY"],["alt","Outside the timeline","alternate & mixed"]];
 // [id, era, title, kind, years, canon, seasons [[label,count]], synopsis]
 const SRC=[
@@ -772,8 +774,8 @@ function drawBrowse(){const el=$("#browse"),page=S.page,f=S.f[page];
 $("#b-browse").onclick=()=>{if($("#browse").hidden){hidePanel("scan");hidePanel("sign");hidePanel("find");hidePanel("alerts");hidePanel("offer");hidePanel("galaxy");drawBrowse()}else hidePanel("browse")};
 const PANELS=["browse","scan","sign","find","alerts","offer","galaxy"];
 function onlyPanel(id){PANELS.forEach(x=>{if(x!==id)hidePanel(x)});drawRail()}
-function drawRail(){[["find","b-find"],["offer","b-offer"],["galaxy","b-gal"],["scan","b-scan"]].forEach(([x,id])=>{const b=$("#"+id);if(b)b.classList.toggle("on",!$("#"+x).hidden)})}
-function hidePanel(id){const p=$("#"+id);if(!p||p.hidden)return;p.hidden=true;if(id==="scan")stopScan();if(id==="find"||id==="offer"||id==="galaxy"||id==="scan")setTimeout(drawRail)}
+function drawRail(){[["find","b-find"],["offer","b-offer"],["galaxy","b-gal"],["scan","b-scan"],["alerts","b-alerts"]].forEach(([x,id])=>{const b=$("#"+id);if(b)b.classList.toggle("on",!$("#"+x).hidden)})}
+function hidePanel(id){const p=$("#"+id);if(!p||p.hidden)return;p.hidden=true;if(id==="scan")stopScan();if(id==="find"||id==="offer"||id==="galaxy"||id==="scan"||id==="alerts")setTimeout(drawRail)}
 // ---------- detail (set or minifig), with back-button support
 let detail=null,stack=[];
 const isWide=()=>matchMedia("(orientation:landscape) and (min-width:600px)").matches;
@@ -1224,7 +1226,7 @@ function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALE
   el.querySelectorAll("[data-arm]").forEach(b=>b.onclick=()=>{const n=b.dataset.arm;call({action:"alertset",n,cfg:null},"Taken off your alerts.").then(()=>{if(detail&&detail.id===n)drawDetail()})});
   el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{hidePanel("alerts");openItem(b.dataset.o)});
   if(focus){const t=el.querySelector("#as-"+CSS.escape(focus));if(t)t.scrollIntoView({block:"start"})}}
-$("#b-alerts").onclick=()=>{if(!$("#alerts").hidden)return hidePanel("alerts");openAlerts()};
+$("#b-alerts").onclick=()=>{if(!$("#alerts").hidden)return hidePanel("alerts");openAlerts();drawRail()};
 // a notification opens the listing here: #e=<eBay id>&s=<set number>
 function openFromHash(){const m=/[#&]e=([^&]+)/.exec(location.hash);if(!m)return;const H=location.hash,id=decodeURIComponent(m[1]),sm=/[#&]s=([^&]+)/.exec(location.hash),sn=sm?decodeURIComponent(sm[1]):"";
   history.replaceState(null,"",location.pathname+location.search);if(sn&&BYN[sn]){openItem("s:"+sn,"sale")}const gm=/[#&]g=([^&]+)/.exec(H);LCTX[id]=LCTX[id]||{kind:"set",n:sn,grp:gm?decodeURIComponent(gm[1]):"complete"};openItem("e:"+id)}
@@ -1292,6 +1294,7 @@ api=async o=>{await new Promise(r=>setTimeout(r,300));
  if(o.action==="alerts")return _AL;
  if(o.action==="alertset"){_AL.sets=_AL.sets.filter(a=>a.n!==o.n);if(o.cfg)_AL.sets.push({n:o.n,name:o.name,cfg:Object.assign({ecb:1,enb:1,enib:0,ebox:0,bln:0,blu:1,off:0},o.cfg),checked:""});return _AL}
  if(o.action==="alertopts"){Object.assign(_AL,o.opts.pct!=null?{pct:o.opts.pct}:{},o.opts.pause!=null?{pause:o.opts.pause}:{});return _AL}
+ return{ok:false}};
 // ---------- start
 matchMedia("(orientation:landscape) and (min-width:600px)").addEventListener("change",()=>{placeDetail();if(detail)drawDetail()});
 window.addEventListener("resize",()=>placeDetail());
