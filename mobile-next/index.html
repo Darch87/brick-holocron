@@ -548,7 +548,7 @@ table.src tr.ask td{background:var(--chipon)}
 <section class="panel over" id="alerts" hidden></section>
 <section class="panel over" id="addc" hidden></section>
 <div id="gate" hidden></div>
-<script>
+<script>window.onerror=function(m,s,l,c,e){var d=document.createElement("pre");d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99;background:#300;color:#ff8;font:12px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";d.textContent="ERR "+m+" @"+l+":"+c+"\n"+(e&&e.stack||"");document.body.appendChild(d)};
 const ERAS=[["hr","Old Republic & High Republic","before 232 BBY"],["pt","Fall of the Jedi","32–19 BBY"],["ie","Reign of the Empire","19–5 BBY"],["reb","Age of Rebellion","5 BBY–4 ABY"],["nr","New Republic","9–11 ABY"],["fo","Rise of the First Order","34–35 ABY"],["alt","Outside the timeline","alternate & mixed"]];
 // [id, era, title, kind, years, canon, seasons [[label,count]], synopsis]
 const SRC=[
