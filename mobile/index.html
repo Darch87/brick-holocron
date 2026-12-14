@@ -353,7 +353,7 @@ details.grp>:not(summary){margin:10px 12px 12px}
   .seg button{padding:5px 10px}
   .body{margin:4px;gap:4px}
 }
-@media (max-width:360px){.brand{display:none}.r3 .seg button{padding:6px 8px;font-size:13px}}
+@media (max-width:360px){.brand{visibility:hidden}.r3 .seg button{font-size:13px}}
 
 .pbody:not(.tb){padding-bottom:0}.pbody:not(.tb) .hero{margin-bottom:10px}
 .ptabs{margin:0 10px 10px}
@@ -472,10 +472,6 @@ table.src tr.ask td{background:var(--chipon)}
 /* parts: groups, printed and sticker marks */
 .pgrp{margin-bottom:10px}.pgrp>b{display:block;font:700 14px/1.3 var(--mono);color:var(--yellow);margin:0 0 6px}
 .prow.prt{border-left:4px solid var(--keyblue2)}
-.prow.stkd{border-left:4px solid var(--yellow)}
-.btn.stkb{width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px;align-self:center;padding:0;position:relative;font-weight:700;display:inline-block}
-.btn.stkb i{position:absolute;inset:9px;border:2px dashed var(--ink2);border-radius:3px;pointer-events:none}
-.btn.stkb.on{background:linear-gradient(#ffe27a,var(--yellow));color:#1a1400;border-color:#fff3b8}.btn.stkb.on i{display:none}
 /* galaxy map console */
 .gcon{position:relative;border:3px solid #2a3f55;border-radius:12px;overflow:hidden;background:#03070d;box-shadow:0 0 0 1px #000,0 0 18px rgba(74,163,255,.25)}
 .gmap{display:block;width:100%;height:auto}
@@ -501,13 +497,39 @@ table.src tr.ask td{background:var(--chipon)}
 .gworlds{display:flex;flex-wrap:wrap;gap:6px}.gworlds .chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.gworlds .chip b{color:var(--yellow);margin-left:4px}
 .chipbar.wrap{margin-top:0}
 @media (orientation:landscape) and (max-height:460px){.rail{width:56px;gap:5px;padding:5px 4px}.rbtn{padding:5px 2px}.rbtn svg{width:22px;height:22px}.rlite{display:none}}
+/* ---- round 4: filter keys fit their frame; tools fill the whole left panel */
+.r0{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:18px}
+.r3{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex-wrap:nowrap}
+.r3 .show{display:flex;align-items:stretch;gap:4px;width:100%;min-width:0}
+.r3 .show>.key{flex:1 1 0;min-width:0;padding:6px 4px;font-size:13px}
+.r3 .wgrp{flex:2.3 1 0;min-width:0;padding:2px 3px 2px 6px;gap:3px}
+.r3 .wgrp .wl{font-size:13px;margin-right:1px}
+.r3 .key.wn{flex:1 1 0;min-width:26px;padding:6px 0;font-size:14px}
+.r3b{display:flex;gap:6px;align-items:stretch;min-width:0}
+.r3b .ibtn{height:auto;min-height:38px}
+.r3b .seg{flex:1;min-width:0;display:flex}
+.r3b .seg button{flex:1 1 0;min-width:0;padding:6px 2px;font-size:14px}
+#app.tool .top{display:none}
+#app.tool .body{margin-top:6px}
+.arow.pair .btn{flex:1 1 0;min-width:0;margin-top:0;min-height:46px}
+@media (orientation:landscape) and (max-height:460px){.r3{flex:1 1 100%;flex-direction:row}.r3 .show{flex:1.4 1 0}.r3b{flex:1 1 0}}
+.stkmap{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.stkline{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);background:var(--sub);border-radius:var(--r-sm);padding:8px;font-size:15px}
+.stkline small{display:block;color:var(--ink2);font-size:13px}
+.stkno{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber,#ffb000);color:#111;display:flex;align-items:center;justify-content:center;font:700 16px var(--mono)}
+.stkbadge{display:inline-block;background:var(--amber,#ffb000);color:#111;font:700 12px var(--mono);border-radius:4px;padding:1px 6px;margin-bottom:2px}
+.prow.cpy{padding:8px 10px}
+.prow.alog{align-items:flex-start}
+.prow.alog .tx b{font-size:14px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow .abtns{display:flex;flex-direction:column;gap:4px;flex:none}.prow .abtns .btn{padding:6px 10px;text-align:center}
+.stkbadge.auc{background:var(--red,#ff3426);color:#fff}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="maincol">
   <header class="top hc-panel">
-    <div class="r0"><div class="brand">Brick Holocron</div></div>
+    <div class="r0"><div class="brand">Brick Holocron</div><span class="count" id="count"></span></div>
     <div class="r1">
       <div class="seg pages" role="tablist"><button id="pg-sets" class="on" role="tab">Sets</button><button id="pg-figs" role="tab">Minifigs</button></div>
       <button class="ibtn" id="b-sign" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
@@ -517,9 +539,8 @@ table.src tr.ask td{background:var(--chipon)}
     </div>
     <div class="r3">
       <div class="show" id="show" role="group" aria-label="Show"><button class="key" data-k="h" aria-pressed="true">Have</button><span class="wgrp" id="wp"><span class="wl">Want</span><button class="key wn" data-p="1" aria-pressed="true" aria-label="Want, first priority">1</button><button class="key wn" data-p="2" aria-pressed="true" aria-label="Want, second priority">2</button><button class="key wn" data-p="3" aria-pressed="true" aria-label="Want, third priority">3</button></span><button class="key" data-k="o" aria-pressed="true">Other</button></div>
-      <button class="ibtn" id="b-browse">Browse</button>
-      <div class="seg" id="view"><button data-v="list" class="on" aria-label="List">List</button><button data-v="gal" aria-label="Gallery">Photos</button><button data-v="story" aria-label="Story timeline">Story</button></div>
-      <span class="sp"></span><span class="count" id="count"></span>
+      <div class="r3b"><button class="ibtn" id="b-browse">Browse</button>
+      <div class="seg" id="view"><button data-v="list" class="on" aria-label="List">List</button><button data-v="gal" aria-label="Gallery">Photos</button><button data-v="story" aria-label="Story timeline">Story</button></div></div>
     </div>
     <div class="chipbar" id="active" hidden></div>
   </header>
@@ -531,12 +552,14 @@ table.src tr.ask td{background:var(--chipon)}
       <section class="panel" id="find" hidden></section>
       <section class="panel" id="offer" hidden></section>
       <section class="panel" id="galaxy" hidden></section>
+      <section class="panel" id="alerts" hidden></section>
     </div>
     <div class="side" id="side"><div class="placeholder" id="ph">Tap a set or minifig to see it here.</div></div>
   </div>
 </div>
 <nav class="rail hc-panel" id="rail" aria-label="Tools">
   <span class="rlite"><i></i><i></i><i></i></span>
+  <button class="rbtn on" id="b-search" aria-label="Search the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>Search</span></button>
   <button class="rbtn" id="b-scan" aria-label="Look up a set or minifig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 9v6M10 9v6M13 9v6M16 9v6"/></svg><span>Scan</span></button>
   <button class="rbtn" id="b-find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg><span>Find me</span><em class="n" id="find-n"></em></button>
   <button class="rbtn" id="b-offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M8.5 9h7M8.5 13h5"/></svg><span>Offer</span><em class="n" id="offer-n"></em></button>
@@ -547,7 +570,6 @@ table.src tr.ask td{background:var(--chipon)}
 </div>
 <section class="panel" id="detail" hidden></section>
 <section class="panel over" id="sign" hidden></section>
-<section class="panel over" id="alerts" hidden></section>
 <section class="panel over" id="addc" hidden></section>
 <div id="gate" hidden></div>
 <script>
@@ -610,7 +632,8 @@ const store={get(k,d){try{const v=localStorage.getItem("holo-m-"+k);return v==nu
 const S={page:"sets",qs:{sets:"",figs:""},show:{sets:{h:1,w:1,o:1,p:new Set(["1","2","3"])},figs:{h:1,w:1,o:1,p:new Set(["1","2","3"])}},q:"",view:store.get("view","list"),cond:"n",
   f:{sets:{sub:new Set(),src:new Set(),ty:new Set(),stk:"",figs:"",y0:"",y1:""},figs:{cat:new Set(),aff:new Set(),inset:""}},
   sort:{sets:["y",-1],figs:["name",1]},limit:80};
-let status=Object.assign({},D.base),priv={},role="",PASS="";
+let status=Object.assign({},D.base),priv={},role="",PASS="",SRV=0;
+const MORE=n=>priv[n]&&Array.isArray(priv[n].more)?priv[n].more:[],nCopies=s=>Math.max(+s.qty||1,1+MORE(s.n).length);
 const st=n=>status[n]||{};
 // ---------- helpers
 const num=s=>s.n.replace(/-1$/,"");
@@ -772,9 +795,11 @@ function drawBrowse(){const el=$("#browse"),page=S.page,f=S.f[page];
   function after(){const sc=el.querySelector(".scroll").scrollTop,open=[...el.querySelectorAll("details")].map(d=>d.open);resetScroll();drawActive();render();drawBrowse();el.querySelector(".scroll").scrollTop=sc;el.querySelectorAll("details").forEach((d,i)=>{if(open[i]!=null)d.open=open[i]})}
 }
 $("#b-browse").onclick=()=>{if($("#browse").hidden){hidePanel("scan");hidePanel("sign");hidePanel("find");hidePanel("alerts");hidePanel("offer");hidePanel("galaxy");drawBrowse()}else hidePanel("browse")};
-const PANELS=["browse","scan","sign","find","alerts","offer","galaxy"];
+const PANELS=["browse","scan","sign","find","alerts","offer","galaxy"],TOOLS=["scan","find","offer","galaxy","alerts"];
 function onlyPanel(id){PANELS.forEach(x=>{if(x!==id)hidePanel(x)});drawRail()}
-function drawRail(){[["find","b-find"],["offer","b-offer"],["galaxy","b-gal"],["scan","b-scan"],["alerts","b-alerts"]].forEach(([x,id])=>{const b=$("#"+id);if(b)b.classList.toggle("on",!$("#"+x).hidden)})}
+function drawRail(){[["find","b-find"],["offer","b-offer"],["galaxy","b-gal"],["scan","b-scan"],["alerts","b-alerts"]].forEach(([x,id])=>{const b=$("#"+id);if(b)b.classList.toggle("on",!$("#"+x).hidden)});
+  const tool=TOOLS.some(x=>!$("#"+x).hidden);$("#app").classList.toggle("tool",tool);$("#b-search").classList.toggle("on",!tool)}
+$("#b-search").onclick=()=>{TOOLS.forEach(hidePanel);drawRail()};
 function hidePanel(id){const p=$("#"+id);if(!p||p.hidden)return;p.hidden=true;if(id==="scan")stopScan();if(id==="find"||id==="offer"||id==="galaxy"||id==="scan"||id==="alerts")setTimeout(drawRail)}
 // ---------- detail (set or minifig), with back-button support
 let detail=null,stack=[];
@@ -870,8 +895,7 @@ function drawFind(){const el=$("#find");el.hidden=false;const rec=recMiss().filt
 $("#b-find").onclick=()=>{if(!$("#find").hidden)return hidePanel("find");onlyPanel("find");drawFind();drawRail()};
 let PQ="";
 // parts tab order: minifig pieces, printed pieces, sticker sheet and the pieces you marked for stickers, then the rest
-let STKM=store.get("stkmark",{});
-const stkKey=x=>x.p+"|"+x.c,isPrint=x=>x.cat!==58&&/\b(print(ed)?|pattern)\b/i.test(x.nm),isStk=x=>x.cat===58||/sticker/i.test(x.nm);
+const isPrint=x=>x.cat!==58&&/\b(print(ed)?|pattern)\b/i.test(x.nm),isStk=x=>x.cat===58||/sticker/i.test(x.nm);
 function figPartRows(s){const e=PX&&PX.s[s.n];if(!e||!e.f||!PX.f)return[];const out=[];
   for(let i=0;i<e.f.length;i+=2){const fid=e.f[i],fq=e.f[i+1],F=PX.f[fid];if(!F)continue;const rows=[];
     for(let j=0;j<F[1].length;j+=3){const p=PX.p[F[1][j]],c=F[1][j+1],col=PX.c[c]||["?","ccc"];if(!p)continue;rows.push({p:p[0],nm:p[1],cat:p[2],c:c<0?0:c,cn:col[0],hex:String(col[1]).replace("#",""),q:F[1][j+2]*fq,fig:F[0]})}
@@ -879,25 +903,28 @@ function figPartRows(s){const e=PX&&PX.s[s.n];if(!e||!e.f||!PX.f)return[];const 
 function allPartRows(s){return partRows(s.n).concat(...figPartRows(s).map(f=>f.rows))}
 function partsHTML(s){if(!PX)return`<p class="note" id="pxwait">Loading the parts list…</p>`;const rows=partRows(s.n),figs=figPartRows(s);
   if(!rows.length&&!figs.length)return`<p class="note">No parts list for this set yet.</p><p><a href="${esc("https://www.bricklink.com/catalogItemInv.asp?S="+enc(s.n))}" target="_blank" rel="noopener">Parts list on BrickLink</a></p>`;
-  const miss=new Set((st(s.n).miss||[]).map(m=>m.p+"|"+(+m.c||0))),q=PQ.trim().toLowerCase(),mk=new Set(STKM[s.n]||[]);
+  const miss=new Set((st(s.n).miss||[]).map(m=>m.p+"|"+(+m.c||0))),q=PQ.trim().toLowerCase();
   const hit=x=>!q||(x.nm+" "+x.p+" "+x.cn+" "+(x.fig||"")).toLowerCase().includes(q);
-  const row=x=>{const o=Object.assign({s:s.n},x),on=inFind(o),sm=mk.has(stkKey(x));
-    return prowHTML(x,`${isStk(x)?"":`<button class="btn stkb${sm?" on":""}" data-stk="${esc(stkKey(x))}" aria-pressed="${sm}" aria-label="Takes a sticker">${sm?"✓":""}<i></i></button>`}<button class="btn${on?" pri":""}" data-pt="${esc(fk(o))}">${on?"On list":miss.has(x.p+"|"+x.c)?"Missing · add":"Find me"}</button>`).replace('class="prow"',`class="prow${on?" on":""}${sm?" stkd":""}${isPrint(x)?" prt":""}"`)};
-  const stks=rows.filter(isStk),body=rows.filter(x=>!isStk(x)),prints=body.filter(x=>isPrint(x)&&hit(x)),marked=body.filter(x=>!isPrint(x)&&mk.has(stkKey(x))&&hit(x)),rest=body.filter(x=>!isPrint(x)&&!mk.has(stkKey(x))&&hit(x));
+  const row=x=>{const o=Object.assign({s:s.n},x),on=inFind(o);
+    return prowHTML(x,`<button class="btn${on?" pri":""}" data-pt="${esc(fk(o))}">${on?"On list":miss.has(x.p+"|"+x.c)?"Missing · add":"Find me"}</button>`).replace('class="prow"',`class="prow${on?" on":""}${isPrint(x)?" prt":""}"`).replace('<span class="tx"><b>',(()=>{const m=stkOn(s.n,x);return'<span class="tx">'+(m.length?`<span class="stkbadge">Sticker ${esc([...new Set(m.map(y=>y.k))].join(", "))}${m.length>1?" ×"+m.length:""}</span>`:"")+'<b>'})())};
+  const stks=rows.filter(isStk),body=rows.filter(x=>!isStk(x)),prints=body.filter(x=>isPrint(x)&&hit(x)),rest=body.filter(x=>!isPrint(x)&&hit(x));
   const total=rows.length+figs.reduce((a,f)=>a+f.rows.length,0);
-  let h=`<input class="psearch" id="pq" type="search" placeholder="Search ${total} parts: name, colour or number" value="${esc(PQ)}"><p class="note" style="margin:0 0 8px">Tap Find me on each piece you're missing. The square key marks a piece that takes a sticker; marks stay on this phone.</p>`;
+  let h=`<input class="psearch" id="pq" type="search" placeholder="Search ${total} parts: name, colour or number" value="${esc(PQ)}"><p class="note" style="margin:0 0 8px">Tap Find me on each piece you're missing.</p>`;
   const fs=figs.map(f=>[f,f.rows.filter(hit)]).filter(a=>a[1].length);
   if(fs.length)h+=`<h3>Minifigs, piece by piece</h3>`+fs.map(([f,xs])=>`<div class="pgrp"><b>${esc(f.name)}${f.q>1?" ×"+f.q:""}</b><div class="plist">${xs.map(row).join("")}</div></div>`).join("");
   if(prints.length)h+=`<h3>Printed pieces · ${prints.length}</h3><div class="plist">${prints.map(row).join("")}</div>`;
-  if(stks.length||marked.length)h+=`<h3>Stickers</h3>${stks.length?`<div class="plist">${stks.map(x=>prowHTML(x,"")).join("")}</div>`:""}${marked.length?`<p class="note" style="margin:8px 0 6px">Pieces you marked for a sticker:</p><div class="plist">${marked.map(row).join("")}</div>`:stks.length?`<p class="note">Which piece takes which sticker isn't in any parts data. The instructions show it; mark each piece with the square key as you check.</p>`:""}`;
+  if(stks.length)h+=`<h3>Sticker sheet</h3>${stickerHTML(s)}`;
   h+=`<h3>Every other piece · ${rest.length}</h3><div class="plist">${rest.slice(0,250).map(row).join("")}</div>${rest.length>250?`<p class="note">Showing 250 of ${rest.length}. Search to narrow it.</p>`:""}`;
   return h}
 function wireParts(d,s){const i=d.querySelector("#pq");if(i){i.oninput=()=>{PQ=i.value;const pos=i.selectionStart;drawDetail();const j=$("#detail #pq");if(j){j.focus();try{j.setSelectionRange(pos,pos)}catch(e){}}}}
-  d.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const x=allPartRows(s).find(y=>fk(Object.assign({s:s.n},y))===b.dataset.pt);if(x){toggleFind(Object.assign({s:s.n},x));drawDetailKeep()}});
-  d.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{const k=b.dataset.stk,a=new Set(STKM[s.n]||[]);a.has(k)?a.delete(k):a.add(k);if(a.size)STKM[s.n]=[...a];else delete STKM[s.n];store.set("stkmark",STKM);drawDetailKeep()})}
+  d.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const x=allPartRows(s).find(y=>fk(Object.assign({s:s.n},y))===b.dataset.pt);if(x){toggleFind(Object.assign({s:s.n},x));drawDetailKeep()}});}
+// where each sticker goes, read from the set's instructions (one set at a time, on request)
+const STKMAP={"75273-1":[{k:"1",p:"4162",c:1,at:"White panel on the side of the nose, under the cockpit (looks like the 1x8 tile)",pg:60,st:107,sure:0},{k:"2",p:"93273",c:4,at:"Top of the first engine",pg:83,st:160,sure:1},{k:"2",p:"93273",c:4,at:"Top of the second engine",pg:101,st:204,sure:1}]};
+const stkOn=(sn,x)=>(STKMAP[sn]||[]).filter(m=>m.p===x.p&&+m.c===+x.c);
 function stickerHTML(s){if(!PX)return`<p class="note" id="pxwait">Loading…</p>`;const st2=partRows(s.n).filter(x=>x.cat===58||/sticker/i.test(x.nm));
   if(!st2.length)return`<p class="note">${s.stk===0?"This set has no sticker sheet.":"No sticker sheet in the parts list."}</p>`;
-  return`<div class="photos">${st2.map(x=>`<figure><a href="${esc(PURL(x.p))}" target="_blank" rel="noopener">${img(PIMG(x.p,x.c),x.nm)}</a><figcaption>${esc(x.nm)} · ${esc(x.p)}</figcaption></figure>`).join("")}</div>`}
+  const mp=STKMAP[s.n];
+  return(mp?`<div class="stkmap">${mp.map(m=>`<div class="stkline"><b class="stkno">${esc(m.k)}</b><span>${esc(m.at)}<small>Page ${m.pg}, step ${m.st}${m.sure?"":" · piece not certain"}</small></span></div>`).join("")}</div>`:"")+`<div class="photos">${st2.map(x=>`<figure><a href="${esc(PURL(x.p))}" target="_blank" rel="noopener">${img(PIMG(x.p,x.c),x.nm)}</a><figcaption>${esc(x.nm)} · ${esc(x.p)}</figcaption></figure>`).join("")}</div>`}
 // ---------- offer list: sets and minifigs from one seller, what each sells for, and your offer
 let OFFER=store.get("offer",[]);
 const inOffer=(k,n)=>OFFER.some(x=>x.k===k&&x.n===n);
@@ -978,24 +1005,26 @@ function drawSet(d){const s=BYN[detail.id],own=s.own,r=st(s.n),pv=priv[s.n]||{};
   if(t==="sale")b+=dealHTML()+saleHTML("set",s.n,num(s),s.name);
   if(t==="pho"){b+=`<div class="photos"><figure>${img("https://images.brickset.com/sets/large/"+s.n+".jpg",s.name)}<figcaption>The set</figcaption></figure><figure>${img("https://img.bricklink.com/ItemImage/ON/0/"+enc(s.n)+".png",s.name+" box")}<figcaption>The box</figcaption></figure></div>`;
     if((s.figs||[]).length)b+=`<h3>Minifigs · ${s.figs.length}</h3><div class="figs big">${s.figs.map(f=>`<button class="fig${FIGS[f[0]]&&FIGS[f[0]].qo?" own":""}" data-o="f:${esc(f[0])}">${img(FIGIMG(f[0]),f[1])}<b>${esc(f[1])}</b><span class="dg">${esc(f[0])}</span></button>`).join("")}</div>`;
-    b+=`<h3>Sticker sheet</h3><div id="stkbox">${stickerHTML(s)}</div><h3>Instructions</h3>${linksHTML([["LEGO instructions","https://www.lego.com/en-us/service/building-instructions/"+enc(num(s)),"PDFs from LEGO"],["Brickset","https://brickset.com/sets/"+enc(s.n),"photos and details"]])}`}
+    b+=`<h3>Sticker sheet</h3><div id="stkbox">${stickerHTML(s)}</div>`}
   if(t==="parts")b+=partsHTML(s);
   if(t==="rec"){const figs=s.figs||[],fx=new Set(r.fx||[]);const has=Object.keys(r).length>0;
-    b+=`<div class="rec">${r.now||s.cond?`<span>Condition</span><span>${esc(r.now||s.cond)}</span>`:""}${s.qty>1?`<span>Copies</span><span>${s.qty}</span>`:""}${has?`<span>Set</span>${yesno(r.cset)}<span>Box</span>${yesno(r.cbox)}<span>Instructions</span>${yesno(r.cinst)}<span>Minifigs</span>${figs.length?yesno(r.cfigs):`<span class="dim">None in this set</span>`}`:""}<span>Stickers</span><span>${s.stk===1?"Set has stickers":s.stk===0?"No stickers in this set":`<span class="dim">Unknown</span>`}</span>${r.qn?`<span>Quality now</span><span>${esc(r.qn)}</span>`:""}${(r.miss||[]).length?`<span>Missing pieces</span><span class="bad">${r.miss.reduce((a,m)=>a+(+m.q||1),0)}</span>`:""}</div>${has?"":`<p class="note">No record yet for this set's box, instructions or minifigs.</p>`}<div class="arow"><button class="btn pri b-edrec">✎ Edit my record</button></div>`;
+    b+=`<div class="rec">${r.now||s.cond?`<span>Condition</span><span>${esc(r.now||s.cond)}</span>`:""}${nCopies(s)>1?`<span>Copies</span><span>${nCopies(s)}</span>`:""}${has?`<span>Set</span>${yesno(r.cset)}<span>Box</span>${yesno(r.cbox)}<span>Instructions</span>${yesno(r.cinst)}<span>Minifigs</span>${figs.length?yesno(r.cfigs):`<span class="dim">None in this set</span>`}`:""}<span>Stickers</span><span>${s.stk===1?"Set has stickers":s.stk===0?"No stickers in this set":`<span class="dim">Unknown</span>`}</span>${r.qn?`<span>Quality now</span><span>${esc(r.qn)}</span>`:""}${(r.miss||[]).length?`<span>Missing pieces</span><span class="bad">${r.miss.reduce((a,m)=>a+(+m.q||1),0)}</span>`:""}</div>${has?"":`<p class="note">No record yet for this set's box, instructions or minifigs.</p>`}<div class="arow"><button class="btn pri b-edrec">✎ Edit my record</button></div>`;
     if(role==="admin"&&(r.paid!=null||r.bought||r.store||r.q||pv.tax!=null)){const mine=oc==="u"?uv:nv;b+=`<h3>Purchase</h3><div class="rec"><span>Paid</span><span>${money(r.paid!=null?+r.paid:null)}</span><span>Bought</span><span>${esc(niceDate(r.bought))}</span><span>Store</span><span>${esc(r.store||"—")}</span><span>Quality when bought</span><span>${esc(r.q||"—")}</span>${pv.tax!=null?`<span>Tax and shipping</span><span>${money(+pv.tax)}</span>`:""}${r.paid!=null&&mine!=null?`<span>Worth now vs paid</span><span class="${mine>=+r.paid?"ok":"bad"}">${mine>=+r.paid?"+":""}${money(mine-r.paid)}</span>`:""}</div>${r.notes?`<h3>Notes</h3><p>${esc(r.notes)}</p>`:""}`}
     else if(!role)b+=`<p class="note">Sign in (the person button) to see what you paid.</p>`;
+    if(role==="admin"&&own){const mo=MORE(s.n);
+      if(mo.length)b+=`<h3>More copies · ${mo.length}</h3><div class="plist">${mo.map((c,i)=>`<div class="prow cpy"><span class="tx"><b>Copy ${i+2}${c.now?` · ${esc(c.now==="New"?"NIB":c.now)}`:""}</b><small>${esc([c.bought?niceDate(c.bought):"",c.store||"",c.paid!=null&&c.paid!==""?money(+c.paid):""].filter(Boolean).join(" · ")||"No details yet")}</small></span><button class="btn" data-cp="${i}">✎ Edit</button></div>`).join("")}</div>`;
+      b+=SRV>=4?`<div class="arow"><button class="btn" id="b-cpy">＋ Add another copy</button></div>`:`<p class="note">To record more copies of this set, install the sheet update first.</p>`}
     if(figs.length)b+=`<h3>Minifigs in your copy</h3><div class="figs">${figs.map(f=>{const have=fx.size?fx.has(f[0]):!!(FIGS[f[0]]&&FIGS[f[0]].qo);return`<button class="fig${have?" own":" no"}" data-o="f:${esc(f[0])}">${img(FIGIMG(f[0]))}<b>${esc(f[1])}</b><span class="dg">${esc(f[0])}</span><br>${have?`<span class="ok">${fx.size?"Have it":"You own one"}</span>`:`<span class="dim">${fx.size?"Missing":"Not owned"}</span>`}</button>`}).join("")}</div>`}
-  const rk=kindOf("sets",s),badge=rk==="h"?`<span class="pill own">Have${s.qty>1?" ×"+s.qty:""}</span>`:rk==="w"?`<span class="pill rk">Want ${RANKN[(s.pri||4)-1]}</span>`:`<span class="pill want">Other</span>`;
+  const rk=kindOf("sets",s),badge=rk==="h"?`<span class="pill own">Have${nCopies(s)>1?" ×"+nCopies(s):""}</span>`:rk==="w"?`<span class="pill rk">Want ${RANKN[(s.pri||4)-1]}</span>`:`<span class="pill want">Other</span>`;
   d.innerHTML=`<div class="phead"><button class="btn back">‹ Back</button><h2>${esc(s.name)}</h2></div><div class="scroll"><div class="pbody">
-    <div class="hero"><div class="ph">${img(SETIMG(s.n),s.name)}<span class="dg tg">${esc(num(s))}</span></div><div class="meta"><b>${esc(s.name)}</b>${s.y} · ${s.pcs?s.pcs+" pieces":""}<br>${(s.figs||[]).length} minifig${(s.figs||[]).length===1?"":"s"}${s.stk===1?" · stickers":""}<br>${badge}<div class="hbtns"><button class="btn b-offadd">${inOffer("s",s.n)?"✓ On the offer":"＋ Add to offer"}</button>${own?"":`<button class="btn addbtn" id="b-add">＋ Add to my collection</button>`}</div></div></div></div>
+    <div class="hero"><div class="ph">${img(SETIMG(s.n),s.name)}<span class="dg tg">${esc(num(s))}</span></div><div class="meta"><b>${esc(s.name)}</b>${s.y} · ${s.pcs?s.pcs+" pieces":""}<br>${(s.figs||[]).length} minifig${(s.figs||[]).length===1?"":"s"}${s.stk===1?" · stickers":""}<br>${badge}${own?"":`<div class="hbtns"><button class="btn addbtn" id="b-add">＋ Add to my collection</button></div>`}</div></div></div>
     ${tabsHTML(tabs,t)}<div class="pbody tb">${b}</div></div>`;
   frame(d);wireTabs(d);
   const fl=d.querySelector("#flip");if(fl)fl.onclick=()=>{detail.tbl=!detail.tbl;drawDetail()};
   wireDeal(d,nv,uv,()=>srcTable(setRows(s)));
   if(t==="sale")wireSale(d,"set",s.n,s.name);if(t==="sold")loadShop("set",s.n,s.name);
-  d.querySelectorAll(".hero .b-offadd").forEach(b=>b.onclick=()=>{addOffer("s",s.n,ownCond(s)==="u"&&!own?"u":"n");drawDetailKeep()});
   const sv=d.querySelector("#b-save");if(sv)sv.onclick=()=>saveAlert(s);
-  const ab=d.querySelector("#b-add");if(ab)ab.onclick=()=>openAdd(s);d.querySelectorAll(".b-edrec").forEach(x=>x.onclick=()=>openAdd(s));
+  const ab=d.querySelector("#b-add");if(ab)ab.onclick=()=>openAdd(s);d.querySelectorAll(".b-edrec").forEach(x=>x.onclick=()=>openAdd(s));d.querySelectorAll("[data-cp]").forEach(x=>x.onclick=()=>openAdd(s,+x.dataset.cp));const cb=d.querySelector("#b-cpy");if(cb)cb.onclick=()=>openAdd(s,-1);
   if(t==="parts")wireParts(d,s);
   if((t==="parts"||t==="pho")&&!PX)loadParts().then(()=>{if(detail&&detail.id===s.n&&(detail.tab==="parts"||detail.tab==="pho")){const sc=$("#detail .scroll").scrollTop;drawDetail();$("#detail .scroll").scrollTop=sc}}).catch(()=>{const w=$("#pxwait");if(w)w.textContent="The parts list didn't load. Check your connection and open the tab again."})}
 // ---------- minifig page
@@ -1007,11 +1036,11 @@ function drawFig(d){const n=detail.id,o=FIGS[n]||{nm:n},c=o.c?CH[o.c]:null,sets=
     if(c&&c.figs.length>1)b+=`<h3>Other ${esc(c.name)} minifigs</h3><div class="figs">${c.figs.filter(x=>x!==n).map(x=>{const f=FIGS[x]||{};return`<button class="fig${f.qo?" own":" no"}" data-o="f:${esc(x)}">${img(FIGIMG(x))}<b>${esc(x)}</b>${f.qo?`<span class="ok">Have</span>`:""}<br>${money0(f.pn)} NIB</button>`}).join("")}</div>`;
     b+=`<p><a href="https://www.bricklink.com/catalogItemIn.asp?M=${enc(n)}&in=S" target="_blank" rel="noopener">Every set it comes in, on BrickLink</a></p>`}
   d.innerHTML=`<div class="phead"><button class="btn back">‹ Back</button><h2>${esc(o.nm||n)}</h2></div><div class="scroll"><div class="pbody">
-    <div class="hero"><div class="ph">${img(FIGIMG(n),o.nm)}<span class="dg tg">${esc(n)}</span></div><div class="meta"><b>${esc(o.nm||n)}</b>${c?esc(c.name)+"<br>":""}${rankPill("figs",Object.assign({n},o))}<div class="hbtns"><button class="btn b-offadd">${inOffer("f",n)?"✓ On the offer":"＋ Add to offer"}</button></div></div></div></div>
+    <div class="hero"><div class="ph">${img(FIGIMG(n),o.nm)}<span class="dg tg">${esc(n)}</span></div><div class="meta"><b>${esc(o.nm||n)}</b>${c?esc(c.name)+"<br>":""}${rankPill("figs",Object.assign({n},o))}</div></div></div>
     ${tabsHTML(tabs,t)}<div class="pbody tb">${b}</div></div>`;
   frame(d);wireTabs(d);const fl=d.querySelector("#flip");if(fl)fl.onclick=()=>{detail.tbl=!detail.tbl;drawDetail()};
   wireDeal(d,o.pn??null,o.pu??null,()=>srcTable(figRows(o)));if(t==="sale")wireSale(d,"fig",n,o.nm||n);if(t==="sold")loadShop("fig",n,o.nm||n);
-  d.querySelectorAll(".hero .b-offadd").forEach(b=>b.onclick=()=>{addOffer("f",n,"n");drawDetailKeep()})}
+}
 // brick photo: Brickognize parts, each can go on the Find me list
 async function partLookup(inp,out){const f=inp.files&&inp.files[0];inp.value="";if(!f)return;out.innerHTML=`<p class="note">Identifying the brick…</p>`;
   try{const fd=new FormData();fd.append("query_image",await shrink(f,1024),"photo.jpg");
@@ -1095,7 +1124,7 @@ async function livePrices(){if(!D.script)return;try{const pr=await api({action:"
 async function signIn(p,quiet){PASS=p;let r;
   try{r=await api({action:"load"})}catch(e){PASS="";role="";const m="Couldn't reach your sheet. Check your connection, or open without signing in.";if(!quiet){const x=$("#si-msg");if(x)x.textContent=m}return{ok:false,net:true,msg:m}}
   if(!r||!r.ok){PASS="";role="";store.set("pass",null);const m=r&&r.error&&r.error!=="no"?r.error:"That passcode didn't work.";if(!quiet){const x=$("#si-msg");if(x)x.textContent=m}return{ok:false,msg:m}}
-  role=r.role;status=Object.assign({},D.base,fixSheet(r.status));priv=fixSheet(r.priv);applyOwn();store.set("pass",p);$("#gate").hidden=true;
+  role=r.role;SRV=+r.v||0;status=Object.assign({},D.base,fixSheet(r.status));priv=fixSheet(r.priv);applyOwn();store.set("pass",p);$("#gate").hidden=true;
   if(!quiet)toast(role==="admin"?"Signed in. Your prices show now.":"Signed in as a guest.");render();if(detail)drawDetail();drawSign();
   if(role==="admin")api({action:"pricesets",sets:SETS.filter(s=>s.own||s.want).map(s=>({n:s.n,want:s.own?0:(s.pri||4)}))}).catch(()=>{});
   livePrices();if(role==="admin")loadAlerts().then(()=>{if(detail&&detail.k==="s")drawDetail()});return{ok:true}}
@@ -1149,7 +1178,7 @@ function saleHTML(kind,n,no,name){const k=kind+"|"+n,S2=SHOP[k]||{st:"load"},d=S
   let h=`<h3>Cheapest right now</h3>`;
   h+=S2.st==="load"?`<p class="note">Loading live listings…</p>`:`<div class="big"><div class="on"><span>New</span><b>${best.n?money0(best.n[0]):"—"}</b><small>${best.n?esc(best.n[1]):"none found"}</small></div><div><span>Used</span><b>${best.u?money0(best.u[0]):"—"}</b><small>${best.u?esc(best.u[1]):"none found"}</small></div></div>`;
   if(S2.st!=="load"&&(S2.st==="err"||!ebOk))h+=`<p class="note">Live eBay listings didn't load${S2.e&&/not set up|Unknown action|passcode/i.test(S2.e)?" (the sheet update isn't installed yet)":""}. Each source below still opens its search.</p>`;
-  h+=`<div class="arow">${kind==="set"?`<button class="btn savebtn${ALERTS&&ALERTS.sets.some(a=>a.n===n)?" pri":""}" id="b-save">${ALERTS&&ALERTS.sets.some(a=>a.n===n)?"★ Alerts on":"☆ Save for alerts"}</button>`:""}<button class="btn b-offadd">${inOffer(kind==="set"?"s":"f",n)?"✓ On the offer":"＋ Add to offer"}</button></div>`;
+  h+=`<div class="arow pair">${kind==="set"?`<button class="btn savebtn${ALERTS&&ALERTS.sets.some(a=>a.n===n)?" pri":""}" id="b-save">${ALERTS&&ALERTS.sets.some(a=>a.n===n)?"★ Alerts on":"☆ Save for alerts"}</button>`:""}<button class="btn b-offadd">${inOffer(kind==="set"?"s":"f",n)?"✓ On the offer":"＋ Add to offer"}</button></div>`;
   h+=`<h3>Every source, cheapest three each</h3><p class="note" style="margin:0 0 8px">US sellers only. Totals add shipping to Denver where the listing shows it and a ${TAXN} tax estimate. Tap a source's name to open its full list.</p>`;
   G.forEach(g=>{const gr=ebOk?d.ebay.groups[g[0]]:null,sc=fairFor(kind,g[0],d),items=gr?gr.items.slice(0,3):[];
     const rows=items.length?items.map(i=>lrowHTML(i,kind,n,g[0],sc)).join(""):gr?`<p class="srnone">None listed by US sellers right now.</p>`:"";
@@ -1190,12 +1219,14 @@ function drawListing(d){const id=detail.id,c=LCTX[id]||detail.ctx||{},it=ITEMS[i
   const ol=d.querySelector(".b-offl");if(ol)ol.onclick=()=>{addOffer(c.kind==="set"?"s":"f",c.n,c.grp==="nib"||c.grp==="nnew"?"n":"u");drawDetailKeep()}}
 // ---------- deal alerts: Save on a set, then the Alerts page
 let ALERTS=null;
-const ATOG=[["ecb","eBay · complete with box","every new listing, any price"],["enb","eBay · no box","new listing at a very good price"],["enib","eBay · new in box","new listing at a very good price"],["ebox","eBay · box only","every new listing"],["blu","BrickLink · used","a US store at a very good price"],["bln","BrickLink · new","a US store at a very good price"]];
+const ATOG=[["ecb","eBay · complete with box","every new listing, any price"],["enb","eBay · no box","new listing at a very good price"],["enib","eBay · new in box","new listing at a very good price"],["ebox","eBay · box only","every new listing"],["blu","BrickLink · used","a US store at a very good price"],["bln","BrickLink · new","a US store at a very good price"],["eauc","eBay · auctions","listed here, alert an hour before the end"]];
+const AKIND={complete:"Complete with box",nobox:"No box",nib:"New in box",box:"Box only",auction:"Auction",blnew:"BrickLink new",blused:"BrickLink used"};
+const hm=d=>new Date(d).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"});
 async function loadAlerts(){if(role!=="admin")return null;try{const r=await api({action:"alerts"});if(r&&r.ok)ALERTS=r;else if(r&&r.error)ALERTS={err:r.error,sets:[]}}catch(e){}return ALERTS}
 async function saveAlert(s){if(role!=="admin"){toast("Sign in with the admin passcode to save alerts.");hidePanel("find");const el=$("#sign");el.hidden=false;drawSign();return}
   if(ALERTS&&ALERTS.sets&&ALERTS.sets.some(a=>a.n===s.n)){openAlerts(s.n);return}
   try{const r=await api({action:"alertset",n:s.n,name:s.name,cfg:{}});if(!r||!r.ok)throw new Error(r&&r.error);ALERTS=r;openAlerts(s.n)}catch(e){toast("Couldn't save. "+(e&&e.message&&/action/i.test(e.message)?"The sheet update isn't installed yet.":"Check your connection."))}}
-function openAlerts(focus){["browse","scan","sign","find","offer","galaxy"].forEach(hidePanel);const el=$("#alerts");el.hidden=false;drawAlerts(focus);if(role==="admin")loadAlerts().then(()=>{if(!el.hidden)drawAlerts()})}
+function openAlerts(focus){["browse","scan","sign","find","offer","galaxy"].forEach(hidePanel);const el=$("#alerts");el.hidden=false;drawRail();drawAlerts(focus);if(role==="admin")loadAlerts().then(()=>{if(!el.hidden)drawAlerts()})}
 function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALERTS;
   let h=`<div class="phead"><h2>Alerts</h2><button class="btn" id="al-close">Done</button></div><div class="scroll"><div class="pbody tb">`;
   if(role!=="admin")h+=`<p>Alerts are yours alone, so they need the admin passcode.</p><button class="btn pri" id="al-sign">Sign in</button>`;
@@ -1211,6 +1242,12 @@ function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALE
       h+=`<div class="aset${c.off?" off":""}" id="as-${esc(a.n)}"><div class="ah"><button class="th" data-o="s:${esc(a.n)}" style="border:0;padding:0">${img(SETIMG(a.n),s.name)}</button><span><b>${esc(s.name||a.name||a.n)}</b><span class="dg">${esc(BYN[a.n]?num(s):a.n)}</span>${a.checked?`<br><small class="dim">Checked ${esc(new Date(a.checked).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}))}</small>`:""}</span></div>
       <div class="togs">${ATOG.map(([k,l,sub])=>`<button class="tog${c[k]?" on":""}" data-at="${esc(a.n)}|${k}"><span class="bx">${c[k]?"✓":""}</span><span>${l}<small>${sub}</small></span></button>`).join("")}</div>
       <div class="arow"><button class="btn" data-at="${esc(a.n)}|off">${c.off?"Turn this set back on":"Pause this set"}</button><button class="btn" data-arm="${esc(a.n)}">Remove</button></div></div>`});
+    const LG=A.log||[];
+    h+=`<h3>Alerts sent · ${LG.length}</h3>`;
+    if(!A.log)h+=`<p class="note">Your sent alerts list here once the sheet update is installed.</p>`;
+    else if(!LG.length)h+=`<p class="note">Nothing yet. Each alert that goes to your phone shows here until the listing sells or you remove it.</p>`;
+    else h+=`<div class="plist">${LG.map(x=>{const s=BYN[x.n]||{name:x.n};const soon=x.end&&new Date(x.end)-Date.now()<36e5;
+      return`<div class="prow alog"><button class="th" data-o="s:${esc(x.n)}" style="border:0;padding:0">${img(SETIMG(x.n),s.name)}</button><span class="tx"><span class="stkbadge${x.kind==="auction"?" auc":""}">${esc(AKIND[x.kind]||x.kind)}</span><b>${esc(x.t)}</b><small>${money(x.p)}${x.kind==="auction"?" bid":""} · ${x.end?`<span class="${soon?"bad":""}">ends ${esc(hm(x.end))}</span>`:`sent ${esc(hm(x.sent))}`}</small></span><span class="abtns">${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`:""}<button class="btn" data-alrm="${esc(x.id)}">Remove</button></span></div>`}).join("")}</div><p class="note">eBay listings that sell or end come off this list within the hour.</p>`;
     h+=`<p class="note">BrickLink used lots can be incomplete, and BrickLink can't tell which come with a box. eBay's "complete" and "no box" come from listing titles.</p>`}
   h+=`</div></div>`;el.innerHTML=h;frame(el);
   el.querySelector("#al-close").onclick=()=>hidePanel("alerts");
@@ -1225,6 +1262,8 @@ function drawAlerts(focus){const el=$("#alerts");if(el.hidden)return;const A=ALE
   el.querySelector("#al-pause").onclick=()=>call({action:"alertopts",opts:{pause:!A.pause}});
   el.querySelector("#al-pm").onclick=()=>call({action:"alertopts",opts:{pct:A.pct-5}});
   el.querySelector("#al-pp").onclick=()=>call({action:"alertopts",opts:{pct:A.pct+5}});
+  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>openItem(b.dataset.o));
+  el.querySelectorAll("[data-alrm]").forEach(b=>b.onclick=()=>{const id=b.dataset.alrm;A.log=(A.log||[]).filter(x=>x.id!==id);drawAlerts();call({action:"alertlog",rm:id},"Removed.")});
   el.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>{const[n,k]=b.dataset.at.split("|"),a=A.sets.find(x=>x.n===n);if(!a)return;const c=Object.assign({},a.cfg);c[k]=c[k]?0:1;a.cfg=c;drawAlerts();call({action:"alertset",n,name:a.name,cfg:c})});
   el.querySelectorAll("[data-arm]").forEach(b=>b.onclick=()=>{const n=b.dataset.arm;call({action:"alertset",n,cfg:null},"Taken off your alerts.").then(()=>{if(detail&&detail.id===n)drawDetail()})});
   el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{hidePanel("alerts");openItem(b.dataset.o)});
@@ -1242,15 +1281,19 @@ function applyOwn(){SETS.forEach(s=>{const b=BASEOWN[s.n],o=st(s.n);s.own=b[0];s
 const hasIt=v=>v==="complete"||v==="partial"||v==="have"||v==="full";
 const m2=v=>{const x=parseFloat(v);return isNaN(x)?null:Math.round(x*100)/100};
 let ADD=null;
-function openAdd(s){if(role!=="admin"){toast("Sign in with the admin passcode to add to your collection.");const el=$("#sign");el.hidden=false;drawSign();return}
-  const r=st(s.n),pv=priv[s.n]||{},ed=!!s.own,hf=(s.figs||[]).length>0;
+async function saveCopies(s,arr,msg){if(SRV<4){msg.textContent="Install the sheet update first, then try again.";return false}
+  try{const r=await api({action:"save",n:s.n,name:s.name,patch:{more:arr}});if(!r||!r.ok)throw new Error(r&&r.error||"");priv[s.n]=Object.assign({},priv[s.n],{more:arr});return true}
+  catch(err){msg.textContent=err&&err.message&&/passcode|Guests/i.test(err.message)?err.message:"That didn't save. Check your connection and try again.";return false}}
+function openAdd(s,ci){if(role!=="admin"){toast("Sign in with the admin passcode to add to your collection.");const el=$("#sign");el.hidden=false;drawSign();return}
+  const cp=ci!=null,c0=cp&&ci>=0?MORE(s.n)[ci]||{}:{};
+  const r=cp?c0:st(s.n),pv=cp?{tax:c0.tax!=null&&c0.tax!==""?+c0.tax:null}:priv[s.n]||{},ed=cp?ci>=0:!!s.own,hf=(s.figs||[]).length>0;
   const fresh=!ed||!Object.keys(r).some(k=>["cset","cbox","cinst","cfigs"].includes(k));
-  ADD={n:s.n,ed,now:r.now||(ed?(s.cond||""):"New"),parts:{cset:fresh?true:hasIt(r.cset),cbox:fresh?true:hasIt(r.cbox),cinst:fresh?true:hasIt(r.cinst),cfigs:hf&&(fresh?true:hasIt(r.cfigs))}};
+  ADD={n:s.n,ci:cp?ci:null,ed,now:r.now||(ed?(s.cond||""):"New"),parts:{cset:fresh?true:hasIt(r.cset),cbox:fresh?true:hasIt(r.cbox),cinst:fresh?true:hasIt(r.cinst),cfigs:hf&&(fresh?true:hasIt(r.cfigs))}};
   PANELS.forEach(hidePanel);const el=$("#addc");el.hidden=false;drawAdd(s,r,pv,hf)}
 function drawAdd(s,r,pv,hf){const el=$("#addc"),A=ADD,today=new Date().toLocaleDateString("en-CA");
   const val=x=>x==null?"":esc(String(x));const st0=r.store&&!STORES.includes(r.store)?r.store:"";
   const PT=[["cset","The set"],["cbox","The box"],["cinst","Instructions"]].concat(hf?[["cfigs","All the minifigs"]]:[]);
-  el.innerHTML=`<div class="phead"><button class="btn" id="ad-x">Cancel</button><h2>${A.ed?"Edit my record":"Add to my collection"}</h2></div><div class="scroll"><div class="pbody tb"><form class="af" id="ad-f" autocomplete="off">
+  el.innerHTML=`<div class="phead"><button class="btn" id="ad-x">Cancel</button><h2>${A.ci!=null?(A.ci<0?`Add copy ${MORE(s.n).length+2}`:`Edit copy ${A.ci+2}`):A.ed?"Edit my record":"Add to my collection"}</h2></div><div class="scroll"><div class="pbody tb"><form class="af" id="ad-f" autocomplete="off">
   <div class="ahero"><span class="th">${img(SETIMG(s.n),s.name)}</span><span><b>${esc(s.name)}</b><span class="dg">${esc(num(s))}</span> · ${s.y}</span></div>
   <div><span class="lab">Condition</span><div class="seg" id="ad-now"><button type="button" data-v="New" class="${A.now==="New"?"on":""}">NIB</button><button type="button" data-v="Used" class="${A.now==="Used"?"on":""}">Used</button></div></div>
   <div><span class="lab">It came with</span><div class="togs" id="ad-parts">${PT.map(([k,l])=>`<button type="button" class="tog${A.parts[k]?" on":""}" data-k="${k}"><span class="bx">${A.parts[k]?"✓":""}</span><span>${l}</span></button>`).join("")}</div></div>
@@ -1265,13 +1308,15 @@ function drawAdd(s,r,pv,hf){const el=$("#addc"),A=ADD,today=new Date().toLocaleD
   <div class="tot"><span>Paid in total</span><b id="ad-tot">—</b></div>
   <p class="note" style="margin:0">Tax and shipping save as one figure, the way the full Brick Holocron keeps them.</p>
   <div><label class="lab" for="ad-n">Notes</label><textarea id="ad-n" placeholder="Stickers, damage, anything else">${val(r.notes)}</textarea></div>
-  <div class="arow"><button type="submit" class="btn pri" id="ad-go" style="flex:1;min-height:48px">${A.ed?"Save changes":"Add to my collection"}</button></div><p class="note" id="ad-msg" style="margin:0"></p>
+  <div class="arow"><button type="submit" class="btn pri" id="ad-go" style="flex:1;min-height:48px">${A.ci!=null&&A.ci<0?"Add this copy":A.ed?"Save changes":"Add to my collection"}</button></div>${A.ci!=null&&A.ci>=0?`<div class="arow"><button type="button" class="btn" id="ad-rm" style="flex:1;min-height:46px">Remove this copy</button></div>`:""}<p class="note" id="ad-msg" style="margin:0"></p>
   </form></div></div>`;
   const q=x=>el.querySelector(x),P=q("#ad-p"),T=q("#ad-t"),SH=q("#ad-sh"),TOT=q("#ad-tot");
   const sum=()=>{const p=m2(P.value),tx=m2(T.value),sh=m2(SH.value);if(p==null&&tx==null&&sh==null){TOT.textContent="—";return null}const v=Math.round(((p||0)+(tx||0)+(sh||0))*100)/100;TOT.textContent=money(v);return v};
   [P,T,SH].forEach(x=>x.addEventListener("input",sum));sum();
   q("#ad-tx").onclick=()=>{const p=m2(P.value);if(p==null){q("#ad-msg").textContent="Type the price before tax first.";P.focus();return}T.value=(Math.round(p*TAX*100)/100).toFixed(2);q("#ad-msg").textContent="";sum()};
   q("#ad-x").onclick=()=>hidePanel("addc");
+  const rm=q("#ad-rm");if(rm)rm.onclick=async()=>{if(!confirm(`Remove copy ${A.ci+2} of ${s.name}?`))return;const arr=MORE(s.n).slice();arr.splice(A.ci,1);rm.disabled=true;
+    if(await saveCopies(s,arr,q("#ad-msg"))){hidePanel("addc");if(detail&&detail.k==="s"&&detail.id===s.n){detail.tab="rec";drawDetail()}render();toast("Copy removed.")}else rm.disabled=false};
   q("#ad-s").onchange=()=>{q("#ad-sow").hidden=q("#ad-s").value!=="Other"};
   q("#ad-now").querySelectorAll("button").forEach(b=>b.onclick=()=>{A.now=A.now===b.dataset.v?"":b.dataset.v;q("#ad-now").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===A.now));if(A.now==="New"&&!q("#ad-q").value)q("#ad-q").value="New"});
   q("#ad-parts").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;A.parts[k]=!A.parts[k];b.classList.toggle("on",A.parts[k]);b.querySelector(".bx").textContent=A.parts[k]?"✓":""});
@@ -1280,6 +1325,9 @@ function drawAdd(s,r,pv,hf){const el=$("#addc"),A=ADD,today=new Date().toLocaleD
     let store=q("#ad-s").value;if(store==="Other")store=q("#ad-so").value.trim().slice(0,40)||"Other";
     const patch={own:"1",now:A.now,cset:A.parts.cset?"complete":"missing",cbox:A.parts.cbox?"complete":"missing",cinst:A.parts.cinst?"complete":"missing",bought:q("#ad-d").value,store,q:q("#ad-q").value,price:p==null?"":String(p),tax:ts==null?"":String(ts),paid:tot==null?"":String(tot),notes:q("#ad-n").value.trim().slice(0,2000)};
     if(hf)patch.cfigs=A.parts.cfigs?"complete":"missing";
+    if(A.ci!=null){const c={};["now","cset","cbox","cinst","cfigs","bought","store","q","notes"].forEach(k=>{if(patch[k])c[k]=patch[k]});if(p!=null)c.price=p;if(ts!=null)c.tax=ts;if(tot!=null)c.paid=tot;
+      const arr=MORE(s.n).slice();if(A.ci<0)arr.push(c);else arr[A.ci]=c;go.disabled=true;go.textContent="Saving…";msg.textContent="";
+      if(await saveCopies(s,arr,msg)){hidePanel("addc");if(detail&&detail.k==="s"&&detail.id===s.n){detail.tab="rec";drawDetail()}render();toast(A.ci<0?"Copy added.":"Copy saved.")}else{go.disabled=false;go.textContent=A.ci<0?"Add this copy":"Save changes"}return}
     go.disabled=true;go.textContent="Saving…";msg.textContent="";
     try{const r=await api({action:"save",n:s.n,name:s.name,patch});if(!r||!r.ok)throw new Error(r&&r.error||"");
       const pub=Object.assign({},patch);delete pub.tax;const fx=fixSheet({[s.n]:pub})[s.n]||pub;status[s.n]=Object.assign({},status[s.n],fx);["bought","store","q","notes","paid","price"].forEach(k=>{if(patch[k]==="")delete status[s.n][k]});
